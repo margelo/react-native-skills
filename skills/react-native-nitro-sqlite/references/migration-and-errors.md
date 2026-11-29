@@ -71,6 +71,8 @@ npx pod-install
 
 React Native must satisfy the package's `>= 0.75` peer range. New Architecture is not required solely for NitroSQLite; see [setup.md](./setup.md).
 
+> **Existing database files:** before shipping the upgrade, confirm the app's current database file is in the directory NitroSQLite opens (see "File locations" in [connections.md](./connections.md)). If it is not, `open()` silently creates a new empty database and users appear to lose their data. Keep the same `name` and `location`, and copy the file to the new path in a tested migration step when the old app version stored it elsewhere.
+
 ### 2. Prefer the connection API
 
 If v8 code uses the raw `QuickSQLite` export, migrate it to the connection returned by `open`:
@@ -164,6 +166,7 @@ Also re-check value semantics in [queries.md](./queries.md): booleans read as `0
 ## Migration checklist
 
 - [ ] Replace the dependency and install `react-native-nitro-modules`
+- [ ] Confirm existing database files open from the same path, so no user data is replaced by an empty database
 - [ ] Replace `QuickSQLite` calls or imports
 - [ ] Convert `SQLBatchTuple[]` to `BatchQueryCommand[]`
 - [ ] Make transaction callbacks return a `Promise`
